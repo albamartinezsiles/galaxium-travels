@@ -25,6 +25,12 @@ export const UserIdentification = ({ isOpen, onClose, onSuccess }: UserIdentific
       return;
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      toast.error('Please enter a valid email address (e.g. user@domain.com)');
+      return;
+    }
+
     setIsLoading(true);
 
     try {
@@ -57,8 +63,9 @@ export const UserIdentification = ({ isOpen, onClose, onSuccess }: UserIdentific
         onSuccess();
         onClose();
       }
-    } catch (error: any) {
-      toast.error(error.details || error.error || 'An error occurred');
+    } catch (error) {
+      const err = error as { details?: string; error?: string };
+      toast.error(err.details || err.error || 'An error occurred');
     } finally {
       setIsLoading(false);
     }
